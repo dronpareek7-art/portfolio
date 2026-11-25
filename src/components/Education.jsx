@@ -45,7 +45,7 @@ const Card = ({ delay = 0, children }) => (
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: "-10%" }}
     transition={{ duration: 0.85, ease, delay }}
-    className="spot mt-6 border border-line bg-surface/60 p-6 backdrop-blur-sm transition-colors duration-300 hover:border-accent/40 md:p-8"
+    className="spot mt-6 border border-line bg-surface/60 p-6 transition-colors duration-300 hover:border-accent/40 md:p-8"
   >
     {children}
   </motion.div>
@@ -57,7 +57,7 @@ const Pill = ({ children }) => (
 
 export default function Education() {
   return (
-    <section id="education" className="relative px-6 pb-28 pt-8 md:px-[4vw]">
+    <section id="education" className="relative px-6 pb-16 pt-4 md:px-[4vw]">
       <div className="mx-auto grid max-w-[1400px] gap-14 lg:grid-cols-2 lg:gap-24">
         {/* Degree */}
         <div>

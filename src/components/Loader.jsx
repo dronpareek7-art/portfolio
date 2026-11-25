@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue } from "framer-motion";
 import Logo from "./Logo.jsx";
-import grayPhoto from "../assets/drona-gray.png";
-import colorPhoto from "../assets/drona-color.png";
+import grayPhoto from "../assets/drona-gray.webp";
+import colorPhoto from "../assets/drona-color.webp";
 
 const ease = [0.76, 0, 0.24, 1];
 const COUNT_MS = 3000; // counter 0 -> 100

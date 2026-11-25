@@ -1,46 +1,53 @@
 import { motion } from "framer-motion";
-
-const ease = [0.22, 1, 0.36, 1];
+import { FiBriefcase, FiMapPin, FiBookOpen, FiSend } from "react-icons/fi";
+import { ease } from "../lib/motion.js";
 
 // ✏️ Edit your story here
-const intro = [
-  "I'm a full stack developer based in Jaipur. I started with HTML, CSS, JavaScript and React.js, building responsive, user-friendly interfaces with Tailwind CSS, and I now build the backend side with Node.js, Express.js and MongoDB.",
-  "I've shipped several projects live on Vercel and Render, integrate REST APIs, Firebase and payment gateways, and care about clean code, reusable components and modern UI design.",
+const story = [
+  "I'm Drona, a full stack developer from Jaipur who likes turning ideas into products people actually use. I started with HTML, CSS and JavaScript, fell for React.js, and now build features end to end with Node.js, Express.js and MongoDB.",
+  "At iShivax I work across the stack: React.js interfaces, Node.js and Express.js APIs, Razorpay and CCAvenue payment flows and real-time features with Socket.IO. Before that, a Full Stack Learning internship taught me to take a brief from idea to a deployed product.",
+  "I care about the details both users and teammates notice: responsive layouts, skeleton loaders that make a store feel about 40% faster, reusable components and code that another developer can pick up on day one.",
+];
+
+const facts = [
+  { Icon: FiMapPin, label: "Based in", value: "Jaipur, Rajasthan" },
+  { Icon: FiBriefcase, label: "Currently", value: "Web Developer at iShivax" },
+  { Icon: FiBookOpen, label: "Studying", value: "BCA, CGPA 8.5 (2027)" },
+  { Icon: FiSend, label: "Open to", value: "New projects & collaborations" },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="relative px-6 pb-8 pt-16 md:px-[4vw] md:pt-24">
-      <div className="relative mx-auto max-w-[1400px]">
-        <div className="h-px w-full bg-accent/30" />
-
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-8%" }}
-          className="overflow-hidden py-6 md:py-10"
-        >
-          <motion.h2
-            variants={{ hidden: { y: "105%" }, show: { y: 0 } }}
-            transition={{ duration: 1, ease }}
-            style={{ fontSize: "min(13rem, calc((100vw - 3rem) / 6.6))" }}
-            className="text-center font-display font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-ink"
-          >
-            About
-          </motion.h2>
-        </motion.div>
-
-        <div className="mt-8 grid gap-10 md:mt-16 md:grid-cols-2 md:gap-16">
-          <h3 className="font-display text-[1.65rem] font-bold leading-[1.25] tracking-tight text-ink md:text-[2.1rem]">
+    <section className="relative px-6 pb-12 pt-4 md:px-[4vw]">
+      <div className="mx-auto max-w-[1400px]">
+        <div className="grid gap-10 md:grid-cols-2 md:gap-16">
+          <h2 className="font-display text-[1.65rem] font-bold leading-[1.25] tracking-tight text-ink md:text-[2.1rem]">
             Building digital experiences with <span className="text-accent">precision</span> and{" "}
             <span className="text-soft">passion</span>.
-          </h3>
-          <div className="max-w-[38rem] space-y-5 text-[14px] font-medium leading-[1.8] text-muted md:text-[15px]">
-            {intro.map((p) => (
+          </h2>
+          <div className="max-w-[38rem] space-y-5 text-[14px] font-medium leading-[1.85] text-muted md:text-[15px]">
+            {story.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
         </div>
+
+        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {facts.map(({ Icon, label, value }, i) => (
+            <motion.li
+              key={label}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-8%" }}
+              transition={{ duration: 0.7, ease, delay: i * 0.07 }}
+              className="spot border border-line bg-surface/60 p-5"
+            >
+              <Icon className="text-lg text-accent" />
+              <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.15em] text-faint">{label}</p>
+              <p className="mt-1 text-[15px] font-bold text-ink">{value}</p>
+            </motion.li>
+          ))}
+        </ul>
       </div>
     </section>
   );

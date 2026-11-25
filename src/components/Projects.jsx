@@ -55,7 +55,7 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-8%" }}
               transition={{ duration: 0.85, ease, delay: (i % 2) * 0.1 }}
-              className="spot group relative flex flex-col overflow-hidden border border-line bg-surface/60 p-7 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_18px_40px_rgba(28,43,68,0.09)] dark:hover:shadow-[0_18px_50px_rgba(111,155,255,0.14)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:p-9"
+              className="spot group relative flex flex-col overflow-hidden border border-line bg-surface/60 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_18px_40px_rgba(28,43,68,0.09)] dark:hover:shadow-[0_18px_50px_rgba(111,155,255,0.14)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:p-9"
             >
               <span aria-hidden="true" className="pointer-events-none absolute -bottom-5 right-4 select-none font-display text-[7rem] font-extrabold leading-none text-ink/[0.05]">
                 {String(i + 1).padStart(2, "0")}

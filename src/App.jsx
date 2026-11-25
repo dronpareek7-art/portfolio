@@ -1,66 +1,88 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { MotionConfig } from "framer-motion";
+import { Route, Routes, useLocation } from "react-router-dom";
 import Loader from "./components/Loader.jsx";
-import Navbar from "./components/Navbar.jsx";
-import Hero from "./components/Hero.jsx";
-import About from "./components/About.jsx";
-import Experience from "./components/Experience.jsx";
-import Skills from "./components/Skills.jsx";
-import Education from "./components/Education.jsx";
-import Projects from "./components/Projects.jsx";
-import Contact from "./components/Contact.jsx";
-import Footer from "./components/Footer.jsx";
+import Layout from "./layouts/Layout.jsx";
+import Home from "./pages/Home.jsx";
+import AboutPage from "./pages/About.jsx";
+import ProjectsPage from "./pages/Projects.jsx";
+import ProjectDetail from "./pages/ProjectDetail.jsx";
+import SkillsPage from "./pages/Skills.jsx";
+import ResumePage from "./pages/Resume.jsx";
+import ContactPage from "./pages/Contact.jsx";
+import PlayPage from "./pages/Play.jsx";
+import NotFound from "./pages/NotFound.jsx";
+import { IntroContext } from "./lib/intro.jsx";
+import { T0 } from "./lib/motion.js";
 
 export default function App() {
-  // loading -> revealing (curtain lifting, hero animates in) -> done (loader removed)
-  const [phase, setPhase] = useState("loading");
+  const { pathname } = useLocation();
 
-  // cards with the "spot" class get a soft light that follows the cursor
+  // The intro loader only plays when someone lands on the home page.
+  // A link straight to /projects (or any other page) skips it.
+  const [playLoader] = useState(() => pathname === "/");
+  const [phase, setPhase] = useState(playLoader ? "loading" : "done"); // loading -> revealing -> done
+  const started = phase !== "loading";
+
+  const intro = useMemo(() => ({ started, delay: playLoader ? T0 : 0.1 }), [started, playLoader]);
+
+  // Cards with the "spot" class get a soft light that follows the cursor.
+  // One listener, work is done at most once per frame and only when the pointer is over a card.
   useEffect(() => {
-    const onMove = (e) => {
-      const card = e.target.closest?.(".spot");
+    let raf = 0;
+    let ev = null;
+    const apply = () => {
+      raf = 0;
+      const card = ev.target.closest?.(".spot");
       if (!card) return;
       const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      card.style.setProperty("--mx", `${ev.clientX - r.left}px`);
+      card.style.setProperty("--my", `${ev.clientY - r.top}px`);
+    };
+    const onMove = (e) => {
+      if (e.pointerType === "touch") return;
+      ev = e;
+      if (!raf) raf = requestAnimationFrame(apply);
     };
     document.addEventListener("pointermove", onMove, { passive: true });
-    return () => document.removeEventListener("pointermove", onMove);
+    return () => {
+      document.removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(raf);
+    };
   }, []);
+
+  // The hero replaces a same-height placeholder; on tablets/phones it is taller, so ask
+  // scroll-linked effects to measure again once it (and the photo) have settled.
+  useEffect(() => {
+    if (!started || !playLoader) return undefined;
+    const t1 = setTimeout(() => window.dispatchEvent(new Event("resize")), 150);
+    const t2 = setTimeout(() => window.dispatchEvent(new Event("resize")), 1800);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, [started, playLoader]);
 
   return (
     // reducedMotion="user" -> animations respect the OS "reduce motion" setting
     <MotionConfig reducedMotion="user">
-      {phase !== "loading" && (
-        <main>
-          <Navbar />
-          <Hero />
-          {/* Content slides up over the pinned hero */}
-          <div className="relative z-10 overflow-hidden rounded-t-[1.75rem] border-t border-ink/10 bg-bg shadow-[0_-24px_60px_rgba(22,22,22,0.14)] dark:shadow-[0_-30px_90px_rgba(111,155,255,0.14)] md:rounded-t-[2.5rem]">
-            {/* ambient colour: barely there in light mode, a proper glow in dark mode */}
-            <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-              <div className="absolute -left-40 top-[8%] h-[34rem] w-[34rem] rounded-full bg-accent/10 blur-3xl dark:bg-accent/20" />
-              <div className="absolute -right-40 top-[42%] h-[34rem] w-[34rem] rounded-full bg-gold/10 blur-3xl dark:bg-gold/[0.07]" />
-              <div className="absolute -left-32 top-[78%] h-[30rem] w-[30rem] rounded-full bg-accent/10 blur-3xl dark:bg-accent/15" />
-            </div>
-            <div className="pointer-events-none absolute inset-0 hidden md:flex" aria-hidden="true">
-              {Array.from({ length: 7 }).map((_, i) => (
-                <div key={i} className="h-full flex-1 border-l border-ink/[0.06]" />
-              ))}
-            </div>
-            <About />
-            <Experience />
-            <Projects />
-            <Skills />
-            <Education />
-            <Contact />
-          </div>
-          <Footer />
-        </main>
-      )}
-      {phase !== "done" && (
-        <Loader onReveal={() => setPhase("revealing")} onDone={() => setPhase("done")} />
-      )}
+      <IntroContext.Provider value={intro}>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="about" element={<AboutPage />} />
+            <Route path="projects" element={<ProjectsPage />} />
+            <Route path="projects/:slug" element={<ProjectDetail />} />
+            <Route path="skills" element={<SkillsPage />} />
+            <Route path="resume" element={<ResumePage />} />
+            <Route path="contact" element={<ContactPage />} />
+            <Route path="play" element={<PlayPage />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </IntroContext.Provider>
+
+      {phase !== "done" && <Loader onReveal={() => setPhase("revealing")} onDone={() => setPhase("done")} />}
     </MotionConfig>
   );
 }

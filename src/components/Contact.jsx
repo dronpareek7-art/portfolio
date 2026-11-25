@@ -9,7 +9,7 @@ const ease = [0.22, 1, 0.36, 1];
 
 const cards = [
   { label: "LinkedIn", value: `@${profile.linkedin.handle}`, href: profile.linkedin.url, Icon: FaLinkedin, color: "#0A66C2", external: true },
-  { label: "GitHub", value: `@${profile.github.handle}`, href: profile.github.url, Icon: FaGithub, color: "rgb(var(--ink))", external: true },
+  { label: "GitHub", value: `@${profile.github.handle}`, href: profile.github.url, Icon: FaGithub, color: "#181717", external: true },
   { label: "Email", value: profile.email, href: `mailto:${profile.email}`, Icon: SiGmail, color: "#EA4335" },
   { label: "Phone", value: profile.phone, href: profile.phoneHref, Icon: FaPhone, color: "#2563eb" },
 ];
@@ -55,10 +55,9 @@ export default function Contact() {
           <motion.h2
             variants={{ hidden: { y: "105%" }, show: { y: 0 } }}
             transition={{ duration: 1, ease }}
-            style={{ fontSize: "min(8.6rem, calc((100vw - 3rem) / 10.3))" }}
-            className="font-display font-extrabold uppercase leading-[1] tracking-[-0.02em] text-ink"
+            className="font-display text-[clamp(2.6rem,9.2vw,8.6rem)] font-extrabold uppercase leading-[1] tracking-[-0.02em] text-[#161616]"
           >
-            Let&apos;s <span className="text-accent">build</span> together
+            Let&apos;s <span className="text-[#2f5083]">build</span> together
           </motion.h2>
         </motion.div>
 
@@ -72,14 +71,14 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-8%" }}
               transition={{ duration: 0.8, ease, delay: (i % 2) * 0.08 }}
-              className="spot group border border-line bg-surface/60 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_16px_36px_rgba(28,43,68,0.09)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:p-8"
+              className="group border border-neutral-200 bg-white/60 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#2f5083]/50 hover:shadow-[0_16px_36px_rgba(28,43,68,0.09)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2f5083] md:p-8"
             >
               <div className="flex items-center gap-3.5">
                 <Icon style={{ color }} className="text-[30px]" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-soft">{label}</span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#8aa0b8]">{label}</span>
               </div>
-              <p className="mt-6 break-all font-mono text-[clamp(1.05rem,5vw,1.35rem)] text-ink md:text-[1.9rem]">{value}</p>
-              <p className="mt-6 flex items-center gap-2 text-[14px] font-medium text-muted transition-colors group-hover:text-accent">
+              <p className="mt-6 break-all font-mono text-[1.35rem] text-[#161616] md:text-[1.9rem]">{value}</p>
+              <p className="mt-6 flex items-center gap-2 text-[14px] font-medium text-neutral-500 transition-colors group-hover:text-[#2f5083]">
                 Connect
                 <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1.5" />
               </p>
@@ -93,7 +92,7 @@ export default function Contact() {
             ref={zone}
             onPointerMove={onMove}
             onPointerLeave={onLeave}
-            className="grid place-items-center p-3 sm:p-14"
+            className="grid place-items-center p-14"
           >
             <motion.a
               href={profile.linkedin.url}
@@ -104,11 +103,11 @@ export default function Contact() {
               onPointerEnter={() => setHot(true)}
               onFocus={() => setHot(true)}
               onBlur={() => setHot(false)}
-              className={`relative block h-60 w-60 rounded-full sm:h-[15.5rem] sm:w-[15.5rem] border transition-[background-color,border-color] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
-                hot ? "border-accent bg-accent/10" : "border-transparent bg-transparent"
+              className={`relative block h-[15.5rem] w-[15.5rem] rounded-full border transition-[background-color,border-color] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2f5083] ${
+                hot ? "border-[#2f5083] bg-[#2f5083]/10" : "border-transparent bg-transparent"
               }`}
             >
-              <svg viewBox="0 0 200 200" className="spin-slow absolute inset-0 h-full w-full text-soft" aria-hidden="true">
+              <svg viewBox="0 0 200 200" className="spin-slow absolute inset-0 h-full w-full text-[#7b8fab]" aria-hidden="true">
                 <defs>
                   <path id="ring" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" />
                 </defs>
@@ -119,7 +118,7 @@ export default function Contact() {
               </svg>
               <motion.span
                 style={{ x: tx, y: ty }}
-                className="absolute inset-0 grid place-content-center text-center font-display text-[1.35rem] font-semibold leading-tight tracking-wide text-ink"
+                className="absolute inset-0 grid place-content-center text-center font-display text-[1.35rem] font-semibold leading-tight tracking-wide text-[#161616]"
               >
                 <span>
                   LET&apos;S

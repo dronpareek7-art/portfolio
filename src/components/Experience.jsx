@@ -12,7 +12,7 @@ const experience = [
     role: "Web Developer",
     company: "iShivax",
     location: "Jaipur, Rajasthan",
-    text: "Building frontend and backend features with React.js, Node.js, Express.js and MongoDB. Integrating REST APIs, Razorpay and CCAvenue payments, and real-time features with Socket.IO.",
+    text: "Owning features across the whole stack: React.js interfaces, Node.js and Express.js APIs and MongoDB data models. I integrate REST APIs, Razorpay and CCAvenue payment gateways, and ship real-time features with Socket.IO.",
     tags: [
       { name: "React.js", Icon: SiReact, color: "#61DAFB" },
       { name: "Node.js", Icon: SiNodedotjs, color: "#5FA04E" },
@@ -27,7 +27,7 @@ const experience = [
     role: "Full Stack Developer",
     company: "Full Stack Learning",
     location: "Jaipur, Rajasthan",
-    text: "Completed a 3-month web development internship: built responsive interfaces with HTML, CSS, JavaScript and React.js, and REST APIs with Node.js, Express.js and MongoDB.",
+    text: "Went from fundamentals to shipping in three months: responsive interfaces with HTML, CSS, JavaScript and React.js, plus REST APIs with Node.js, Express.js and MongoDB, built on real project briefs from start to finish.",
     tags: [
       { name: "HTML", Icon: SiHtml5, color: "#E34F26" },
       { name: "CSS", Icon: SiCss, color: "#1572B6" },
@@ -44,7 +44,7 @@ export default function Experience() {
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.001 });
 
   return (
-    <section id="experience" className="relative px-6 pb-24 pt-20 md:px-[4vw] md:pt-28">
+    <section id="experience" className="relative px-6 pb-20 pt-6 md:px-[4vw] md:pt-10">
       <div className="mx-auto max-w-[1400px]">
         <div className="flex items-center gap-4">
           <span className="font-mono text-[11px] tracking-[0.15em] text-accent">// EXPERIENCE</span>
@@ -73,7 +73,7 @@ export default function Experience() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-12%" }}
                   transition={{ duration: 0.9, ease }}
-                  className={`spot relative overflow-hidden border border-line bg-surface/60 p-6 backdrop-blur-sm transition-colors duration-300 hover:border-accent/50 md:p-8 ${left ? "lg:col-start-1" : "lg:col-start-2"}`}
+                  className={`spot relative overflow-hidden border border-line bg-surface/60 p-6 transition-colors duration-300 hover:border-accent/50 md:p-8 ${left ? "lg:col-start-1" : "lg:col-start-2"}`}
                 >
                   <span
                     aria-hidden="true"

@@ -1,23 +1,29 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
-import { FiArrowUpRight, FiMail } from "react-icons/fi";
+import { Link, useLocation } from "react-router-dom";
+import { FiArrowUpRight, FiMail, FiTerminal } from "react-icons/fi";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import Logo from "./Logo.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
 import { profile } from "../data/profile.js";
-import { ease, T0 } from "../lib/motion.js";
+import { projects } from "../data/projects.js";
+import { ease } from "../lib/motion.js";
+import { useIntro } from "../lib/intro.jsx";
+import { useTerminal } from "../lib/terminal.jsx";
 
-// Edit labels / counts here
-const links = [
-  { label: "About", id: "about" },
-  { label: "Experience", id: "experience", count: "2" },
-  { label: "Projects", id: "projects", count: "4" },
-  { label: "Skills", id: "skills" },
-  { label: "Contact", id: "contact" },
+// Edit labels here. "count" is the small number next to a link.
+const routes = [
+  { label: "Home", to: "/" },
+  { label: "About", to: "/about" },
+  { label: "Projects", to: "/projects", count: String(projects.length) },
+  { label: "Skills", to: "/skills" },
+  { label: "Resume", to: "/resume" },
+  { label: "Play", to: "/play" },
+  { label: "Contact", to: "/contact" },
 ];
+const desktopRoutes = routes.filter((r) => r.to !== "/");
 
-// "education" is observed too, so no link stays highlighted while you are in that section
-const SECTION_IDS = [...links.map((l) => l.id), "education"];
+const isActive = (to, path) => (to === "/" ? path === "/" : path === to || path.startsWith(`${to}/`));
 
 const socials = [
   { label: "GitHub", href: profile.github.url, Icon: FaGithub, external: true },
@@ -29,32 +35,11 @@ const panel = {
   closed: { clipPath: "inset(0 0 100% 0)", transition: { duration: 0.45, ease: [0.76, 0, 0.24, 1] } },
   open: {
     clipPath: "inset(0 0 0% 0)",
-    transition: { duration: 0.6, ease: [0.76, 0, 0.24, 1], staggerChildren: 0.07, delayChildren: 0.2 },
+    transition: { duration: 0.6, ease: [0.76, 0, 0.24, 1], staggerChildren: 0.06, delayChildren: 0.2 },
   },
 };
 const rise = { closed: { y: "110%" }, open: { y: 0, transition: { duration: 0.75, ease } } };
 const fade = { closed: { opacity: 0, y: 18 }, open: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } };
-
-/** Which section is in the middle of the screen */
-function useActiveSection(ids) {
-  const [active, setActive] = useState("");
-  useEffect(() => {
-    const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
-    if (!els.length) return undefined;
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((en) => en.isIntersecting && setActive(en.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    els.forEach((el) => io.observe(el));
-    const onScroll = () => window.scrollY < 200 && setActive("");
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      io.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [ids]);
-  return active;
-}
 
 /** Local time in Jaipur, only mounted while the menu is open */
 function MenuClock() {
@@ -66,18 +51,17 @@ function MenuClock() {
     const id = setInterval(tick, 30000);
     return () => clearInterval(id);
   }, []);
-  return (
-    <p className="font-mono text-[11px] tracking-wide text-faint">
-      Jaipur · {time} IST
-    </p>
-  );
+  return <p className="font-mono text-[11px] tracking-wide text-faint">Jaipur · {time} IST</p>;
 }
 
 export default function Navbar() {
+  const { started, delay } = useIntro();
+  const { pathname } = useLocation();
+  const terminal = useTerminal();
+
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const active = useActiveSection(SECTION_IDS);
 
   const headerRef = useRef(null);
   const panelRef = useRef(null);
@@ -86,7 +70,7 @@ export default function Navbar() {
   const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
 
-  // glass bar after the first scroll, hide on scroll down, show on scroll up
+  // solid bar after the first scroll, hide on scroll down, show on scroll up
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
     setScrolled(y > 24);
@@ -95,30 +79,16 @@ export default function Navbar() {
     else if (y < prev - 4) setHidden(false);
   });
 
-  const closeMenu = useCallback(() => setOpen(false), []);
-
-  // smooth jump to a section; waits for the menu to close first
-  const go = (e, href) => {
-    if (!href.startsWith("#")) return;
-    e.preventDefault();
-    const wasOpen = open;
+  // every page change closes the menu
+  useEffect(() => {
     setOpen(false);
-    const run = () => {
-      const el = href === "#" ? null : document.querySelector(href);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      else window.scrollTo({ top: 0, behavior: "smooth" });
-      window.history.replaceState(null, "", href === "#" ? window.location.pathname : href);
-    };
-    if (wasOpen) setTimeout(run, 380);
-    else run();
-  };
+  }, [pathname]);
 
   // menu open: lock page scroll, Escape closes, Tab stays inside the menu
   useEffect(() => {
     if (!open) return undefined;
     document.body.style.overflow = "hidden";
-    const first = panelRef.current?.querySelector("a");
-    const t = setTimeout(() => first?.focus({ preventScroll: true }), 450);
+    const t = setTimeout(() => panelRef.current?.querySelector("a")?.focus({ preventScroll: true }), 450);
 
     const onKey = (e) => {
       if (e.key === "Escape") {
@@ -132,14 +102,14 @@ export default function Navbar() {
         ...(panelRef.current?.querySelectorAll("a[href], button") ?? []),
       ].filter((n) => n.offsetParent !== null);
       if (!nodes.length) return;
-      const firstNode = nodes[0];
-      const lastNode = nodes[nodes.length - 1];
-      if (e.shiftKey && document.activeElement === firstNode) {
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
-        lastNode.focus();
-      } else if (!e.shiftKey && document.activeElement === lastNode) {
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
         e.preventDefault();
-        firstNode.focus();
+        first.focus();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -158,7 +128,13 @@ export default function Navbar() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
+  if (!started) return null;
+
   const bar = scrolled && !open;
+  const openTerminal = () => {
+    setOpen(false);
+    setTimeout(terminal.open, open ? 350 : 0);
+  };
 
   return (
     <>
@@ -171,14 +147,14 @@ export default function Navbar() {
         <motion.div
           initial={{ opacity: 0, y: -24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease, delay: T0 }}
+          transition={{ duration: 0.8, ease, delay }}
           className="relative"
         >
-          {/* glass background */}
+          {/* solid background once the page has scrolled (no blur: keeps scrolling smooth) */}
           <div
             aria-hidden="true"
-            className={`absolute inset-0 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
-              bar ? "border-line bg-bg/75 backdrop-blur-xl" : "border-transparent bg-transparent"
+            className={`absolute inset-0 border-b transition-[background-color,border-color] duration-300 ${
+              bar ? "border-line bg-bg/90 shadow-[0_8px_30px_rgba(0,0,0,0.05)]" : "border-transparent bg-transparent"
             }`}
           />
           {/* scroll progress */}
@@ -191,16 +167,15 @@ export default function Navbar() {
           <div className="relative mx-auto flex max-w-[1800px] items-center justify-between gap-3 px-5 py-3 sm:px-8 lg:px-[4vw] lg:py-4">
             {/* Logo and availability */}
             <div className="flex items-center gap-5">
-              <a
-                href="#"
-                aria-label="Drona Pareek, back to top"
-                onClick={(e) => go(e, "#")}
+              <Link
+                to="/"
+                aria-label="Drona Pareek, home"
                 className="shrink-0 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
                 <Logo className="w-11 sm:w-12 lg:w-14" />
-              </a>
+              </Link>
 
-              <div className="hidden items-center gap-2.5 rounded-full border border-line bg-surface/80 px-4 py-2.5 text-[12px] font-semibold text-ink shadow-[0_8px_28px_rgba(0,0,0,0.06)] backdrop-blur xl:flex">
+              <div className="hidden items-center gap-2.5 rounded-full border border-line bg-surface/80 px-4 py-2.5 text-[12px] font-semibold text-ink shadow-[0_8px_28px_rgba(0,0,0,0.06)] 2xl:flex">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
@@ -210,15 +185,14 @@ export default function Navbar() {
             </div>
 
             {/* Desktop links */}
-            <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
-              {links.map((link) => {
-                const on = active === link.id;
+            <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
+              {desktopRoutes.map((r) => {
+                const on = isActive(r.to, pathname);
                 return (
-                  <a
-                    key={link.id}
-                    href={`#${link.id}`}
-                    onClick={(e) => go(e, `#${link.id}`)}
-                    aria-current={on ? "location" : undefined}
+                  <Link
+                    key={r.to}
+                    to={r.to}
+                    aria-current={on ? "page" : undefined}
                     className={`relative isolate rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors duration-300 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                       on ? "text-ink" : "text-ink/70"
                     }`}
@@ -230,25 +204,36 @@ export default function Navbar() {
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     )}
-                    {link.label}
-                    {link.count && <span className="ml-1 text-[10px] font-medium text-faint">[{link.count}]</span>}
-                  </a>
+                    {r.label}
+                    {r.count && <span className="ml-1 text-[10px] font-medium text-faint">[{r.count}]</span>}
+                  </Link>
                 );
               })}
             </nav>
 
             {/* Actions */}
             <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={terminal.open}
+                aria-label="Open the terminal and ask me anything"
+                title="Ask me anything (press /)"
+                className="hidden h-11 items-center gap-2 rounded-full border border-line bg-surface/70 px-4 font-mono text-[12px] font-semibold text-ink transition-colors duration-300 hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:flex"
+              >
+                <FiTerminal className="text-[15px]" />
+                Ask me
+                <kbd className="rounded border border-line px-1.5 py-0.5 text-[10px] font-medium text-faint">/</kbd>
+              </button>
+
               <ThemeToggle />
 
-              <a
-                href="#contact"
-                onClick={(e) => go(e, "#contact")}
-                className="group hidden items-center gap-2 rounded-full bg-ink px-5 py-3 text-[13px] font-semibold text-bg shadow-[0_10px_24px_rgba(0,0,0,0.16)] transition-colors duration-300 hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:shadow-[0_10px_30px_rgba(111,155,255,0.22)] lg:flex"
+              <Link
+                to="/contact"
+                className="group hidden items-center gap-2 rounded-full bg-ink px-5 py-3 text-[13px] font-semibold text-bg shadow-[0_10px_24px_rgba(0,0,0,0.16)] transition-colors duration-300 hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:shadow-[0_10px_30px_rgba(111,155,255,0.22)] xl:flex"
               >
                 Let&apos;s Talk
                 <FiArrowUpRight className="text-base transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
+              </Link>
 
               {/* Mobile menu button */}
               <button
@@ -294,8 +279,8 @@ export default function Navbar() {
           >
             {/* ambient glow + grid */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-              <div className="absolute -right-28 -top-28 h-80 w-80 rounded-full bg-accent/20 blur-3xl" />
-              <div className="absolute -bottom-28 -left-28 h-80 w-80 rounded-full bg-gold/20 blur-3xl" />
+              <div className="absolute -right-32 -top-32 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(closest-side,rgb(var(--accent)/0.22),transparent)]" />
+              <div className="absolute -bottom-32 -left-32 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(closest-side,rgb(var(--gold)/0.22),transparent)]" />
               <div className="absolute inset-0 flex">
                 {Array.from({ length: 4 }).map((_, i) => (
                   <div key={i} className="h-full flex-1 border-l border-ink/[0.05]" />
@@ -303,55 +288,68 @@ export default function Navbar() {
               </div>
             </div>
 
-            <div className="relative flex min-h-full flex-col justify-between gap-10 px-6 pb-8 pt-24 sm:px-10">
+            <div className="relative flex min-h-full flex-col justify-between gap-8 px-6 pb-8 pt-24 sm:px-10">
               <div>
-                <p className="mb-5 flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-faint">
+                <p className="mb-4 flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-faint">
                   <span>// MENU</span>
                   <span className="h-px flex-1 bg-line" />
                 </p>
 
                 <nav aria-label="Mobile primary">
                   <ul>
-                    {links.map((link, i) => {
-                      const on = active === link.id;
+                    {routes.map((r, i) => {
+                      const on = isActive(r.to, pathname);
                       return (
-                        <li key={link.id} className="border-b border-line">
+                        <li key={r.to} className="border-b border-line">
                           <div className="overflow-hidden">
-                            <motion.a
-                              variants={rise}
-                              href={`#${link.id}`}
-                              onClick={(e) => go(e, `#${link.id}`)}
-                              aria-current={on ? "location" : undefined}
-                              className={`group flex items-center justify-between py-4 font-display text-[clamp(2rem,9vw,3.4rem)] font-bold leading-none tracking-tight transition-colors duration-300 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                                on ? "text-accent" : "text-ink"
-                              }`}
-                            >
-                              <span className="flex items-baseline gap-4">
-                                <span className="font-mono text-[11px] font-medium tracking-wide text-faint">0{i + 1}</span>
-                                {link.label}
-                              </span>
-                              <span className="flex items-center gap-3">
-                                {link.count && <span className="font-mono text-xs font-medium text-faint">[{link.count}]</span>}
-                                <FiArrowUpRight className="text-xl text-faint transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent" />
-                              </span>
-                            </motion.a>
+                            <motion.div variants={rise}>
+                              <Link
+                                to={r.to}
+                                aria-current={on ? "page" : undefined}
+                                className={`group flex items-center justify-between py-3.5 font-display text-[clamp(1.8rem,8vw,3rem)] font-bold leading-none tracking-tight transition-colors duration-300 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                                  on ? "text-accent" : "text-ink"
+                                }`}
+                              >
+                                <span className="flex items-baseline gap-4">
+                                  <span className="font-mono text-[11px] font-medium tracking-wide text-faint">0{i + 1}</span>
+                                  {r.label}
+                                </span>
+                                <span className="flex items-center gap-3">
+                                  {r.count && <span className="font-mono text-xs font-medium text-faint">[{r.count}]</span>}
+                                  <FiArrowUpRight className="text-xl text-faint transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent" />
+                                </span>
+                              </Link>
+                            </motion.div>
                           </div>
                         </li>
                       );
                     })}
                   </ul>
                 </nav>
+
+                <motion.button
+                  variants={fade}
+                  type="button"
+                  onClick={openTerminal}
+                  className="mt-5 flex w-full items-center gap-3 rounded-2xl border border-line bg-surface/70 px-4 py-3.5 text-left transition-colors duration-300 hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <FiTerminal className="text-lg text-accent" />
+                  <span className="flex-1">
+                    <span className="block text-[14px] font-semibold text-ink">Ask me anything</span>
+                    <span className="block font-mono text-[11px] text-faint">skills, projects, availability...</span>
+                  </span>
+                  <FiArrowUpRight className="text-lg text-faint" />
+                </motion.button>
               </div>
 
-              <motion.div variants={fade} className="space-y-6">
-                <a
-                  href="#contact"
-                  onClick={(e) => go(e, "#contact")}
+              <motion.div variants={fade} className="space-y-5">
+                <Link
+                  to="/contact"
                   className="flex w-full items-center justify-between rounded-full bg-ink px-6 py-4 text-sm font-semibold text-bg transition-colors duration-300 hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                 >
                   Let&apos;s Talk
                   <FiArrowUpRight className="text-lg" />
-                </a>
+                </Link>
 
                 <div className="flex items-center justify-between gap-4">
                   <ul className="flex items-center gap-3">
@@ -361,7 +359,6 @@ export default function Navbar() {
                           href={href}
                           aria-label={label}
                           {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                          onClick={closeMenu}
                           className="grid h-11 w-11 place-items-center rounded-full border border-line bg-surface/70 text-[17px] text-ink transition-colors duration-300 hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         >
                           <Icon />

@@ -59,32 +59,20 @@ const item = { hidden: { opacity: 0, y: 26 }, show: { opacity: 1, y: 0, transiti
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative px-6 pb-16 pt-8 md:px-[4vw]">
+    <section id="skills" className="relative px-6 pb-16 pt-2 md:px-[4vw]">
       <div className="mx-auto max-w-[1400px]">
-        <div className="flex items-center gap-4">
-          <span className="font-mono text-[11px] tracking-[0.15em] text-accent">// SKILLS</span>
-          <span className="h-px flex-1 bg-line" />
-        </div>
-
-        <div className="mt-12 text-center">
-          <h2 className="font-display text-[2.6rem] font-extrabold tracking-tight text-ink md:text-6xl">My Skills</h2>
-          <p className="mx-auto mt-4 max-w-md text-[14px] font-medium leading-relaxed text-muted">
-            The MERN stack, real-time features and the tooling I use to ship them.
-          </p>
-        </div>
-
         <motion.div
           variants={list}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-10%" }}
-          className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
         >
           {groups.map((g) => (
             <motion.div
               key={g.title}
               variants={item}
-              className="spot border border-line bg-surface/60 p-6 backdrop-blur-sm transition-colors duration-300 hover:border-accent/40"
+              className="spot border border-line bg-surface/60 p-6 transition-colors duration-300 hover:border-accent/40"
             >
               <h3 className="font-display text-xl font-bold tracking-tight text-ink">{g.title}</h3>
               <p className="mt-1 text-[13px] font-medium text-soft">{g.note}</p>
