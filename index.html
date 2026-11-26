@@ -1,27 +1,138 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+
+    <!-- Primary SEO -->
+    <title>Drona Pareek | Full Stack Developer | React.js & Node.js</title>
+
+    <meta
+      name="description"
+      content="Drona Pareek is a Full Stack Developer from Jaipur, Rajasthan, specializing in React.js, Node.js, Express.js, MongoDB, REST APIs, and modern web application development. Explore projects, skills, experience, and portfolio."
+    />
+
+    <meta name="author" content="Drona Pareek" />
+
+    <meta
+      name="keywords"
+      content="Drona Pareek, Full Stack Developer, MERN Stack Developer, React.js Developer, Node.js Developer, Express.js, MongoDB, JavaScript Developer, Web Developer Jaipur"
+    />
+
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow" />
+
     <meta name="theme-color" content="#fdfdfd" />
-    <title>Drona Pareek | MERN Stack Developer</title>
-    <meta name="description" content="Drona Pareek: MERN stack, frontend and backend developer from Jaipur. Live projects built with React.js, Node.js, Express.js and MongoDB, resume, and a terminal that answers questions about me." />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="apple-touch-icon" href="/drona-color.webp" />
+
+    <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
+    <meta property="og:type" content="website" />
+
+    <meta
+      property="og:title"
+      content="Drona Pareek | Full Stack Developer"
+    />
+
+    <meta
+      property="og:description"
+      content="Explore the portfolio of Drona Pareek — Full Stack Developer specializing in React.js, Node.js, Express.js, and MongoDB. Discover projects, technical skills, and development experience."
+    />
+
+    <meta property="og:image" content="https://drona-pareek.vercel.app/drona-color.webp" />
+
+    <meta
+      property="og:image:alt"
+      content="Drona Pareek - Full Stack Developer"
+    />
+
+    <meta property="og:image:type" content="image/webp" />
+
+    <meta property="og:site_name" content="Drona Pareek Portfolio" />
+
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta
+      name="twitter:title"
+      content="Drona Pareek | Full Stack Developer"
+    />
+
+    <meta
+      name="twitter:description"
+      content="Full Stack Developer building modern web applications using React.js, Node.js, Express.js, and MongoDB. Explore my projects and development journey."
+    />
+
+    <meta
+      name="twitter:image"
+      content="https://drona-pareek.vercel.app/drona-color.webp"
+    />
+
+    <meta
+      name="twitter:image:alt"
+      content="Drona Pareek - Full Stack Developer"
+    />
+
+    <!-- Structured Data: Person -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Drona Pareek",
+        "jobTitle": "Full Stack Developer",
+        "description": "Full Stack Developer specializing in React.js, Node.js, Express.js, MongoDB, and modern web application development.",
+        "image": "https://drona-pareek.vercel.app/drona-color.webp",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Jaipur",
+          "addressRegion": "Rajasthan",
+          "addressCountry": "IN"
+        },
+        "knowsAbout": [
+          "React.js",
+          "JavaScript",
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "REST APIs",
+          "Full Stack Development"
+        ]
+      }
+    </script>
+
+    <!-- Theme initialization -->
     <script>
-      // Light is the default. Dark is used only if the visitor switched to it before.
-      // Set before first paint so there is no flash.
+      // Light is the default. Dark is used only if the visitor
+      // previously selected dark mode.
+
       (function () {
         try {
           if (localStorage.getItem("theme") === "dark") {
             document.documentElement.classList.add("dark");
-            document.querySelector('meta[name="theme-color"]').setAttribute("content", "#080b12");
+
+            document
+              .querySelector('meta[name="theme-color"]')
+              .setAttribute("content", "#080b12");
           }
         } catch (e) {}
       })();
     </script>
   </head>
+
   <body>
     <div id="root"></div>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
