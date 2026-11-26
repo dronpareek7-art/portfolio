@@ -23,7 +23,7 @@ The terminal ("Ask me" button, or press `/`) answers questions about you from yo
 
 ## Where to edit
 - **Contact details, hero roles, tagline, stats, services:** `src/data/profile.js`
-- **Projects and case studies:** `src/data/projects.js` (each project gets its own page automatically)
+- **Projects and case studies:** `src/data/projects.js` (each project gets its own page automatically). Mark a project `status: "in-progress"` or `"live"`; for the SaaS, set `roadmapDone` (days finished) to show progress on its 15-day plan. Fashion Villa only has a basic description: add its real features to `highlights`.
 - **Your story:** `src/components/About.jsx`; timeline: `Experience.jsx`; education: `Education.jsx`; skills: `Skills.jsx`
 - **Resume:** replace `public/resume.pdf` with your own file (the one included is a placeholder built from this site's data). Update the date in `profile.resume.updated`.
 - **Terminal answers:** `src/lib/askDrona.js`
@@ -44,7 +44,7 @@ The site uses real URLs (`/projects`), so the host must send every path to `inde
 Light and dark colours are CSS variables in `src/index.css` (`:root` and `.dark`).
 Components use the Tailwind tokens `bg-bg`, `text-ink`, `text-muted`, `border-line`, `text-accent`, ...
 so a colour change in one place updates the whole site. The choice is saved in `localStorage`
-and the first visit follows the OS setting.
+and light is the default theme.
 
 ## Rendering notes
 The page layout is a sticky hero with the content sliding over it. To keep this stable on every GPU,

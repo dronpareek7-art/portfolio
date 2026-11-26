@@ -1,16 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
 
 const KEY = "theme";
 const ThemeContext = createContext({ theme: "light", toggle: () => {} });
-
-const read = () => {
-  try {
-    return localStorage.getItem(KEY);
-  } catch {
-    return null;
-  }
-};
 
 const paint = (theme) => {
   document.documentElement.classList.toggle("dark", theme === "dark");
@@ -22,19 +14,6 @@ export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() =>
     document.documentElement.classList.contains("dark") ? "dark" : "light"
   );
-
-  // Follow the OS setting until the visitor picks a theme themselves
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = (e) => {
-      if (read()) return;
-      const next = e.matches ? "dark" : "light";
-      paint(next);
-      setTheme(next);
-    };
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
 
   const toggle = useCallback(
     (event) => {

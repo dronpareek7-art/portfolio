@@ -1,9 +1,31 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { FiArrowUpRight, FiExternalLink } from "react-icons/fi";
+import { FiArrowUpRight, FiExternalLink, FiGithub } from "react-icons/fi";
 import { ease } from "../lib/motion.js";
 
-/** One project tile. The whole card opens the case study, "Live demo" opens the site. */
+/** "In progress" / "Live" pill */
+export function StatusBadge({ project }) {
+  const building = project.status === "in-progress";
+  if (!building && !project.liveUrl) return null;
+  return (
+    <span
+      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] ${
+        building ? "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400" : "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+      }`}
+    >
+      <span className="relative flex h-1.5 w-1.5">
+        {building && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-500 opacity-70" />}
+        <span className={`relative inline-flex h-1.5 w-1.5 rounded-full ${building ? "bg-amber-500" : "bg-emerald-500"}`} />
+      </span>
+      {building ? "In progress" : "Live"}
+    </span>
+  );
+}
+
+const linkCls =
+  "relative z-10 inline-flex w-fit items-center gap-2 text-[13px] font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+
+/** One project tile. The whole card opens the case study; the small links open the demo / source. */
 export default function ProjectCard({ project: p, index = 0 }) {
   return (
     <motion.article
@@ -19,8 +41,11 @@ export default function ProjectCard({ project: p, index = 0 }) {
 
       <div className="relative flex items-start justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-soft">{p.category}</p>
-          <h3 className="mt-2 font-display text-[1.7rem] font-bold tracking-tight text-ink md:text-[2rem]">
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-soft">{p.category}</p>
+            <StatusBadge project={p} />
+          </div>
+          <h3 className="mt-3 font-display text-[1.7rem] font-bold tracking-tight text-ink md:text-[2rem]">
             <Link
               to={`/projects/${p.slug}`}
               className="after:absolute after:inset-0 after:content-[''] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
@@ -34,7 +59,7 @@ export default function ProjectCard({ project: p, index = 0 }) {
         </span>
       </div>
 
-      <p className="relative mt-4 max-w-[34rem] flex-1 text-[14px] font-medium leading-[1.8] text-muted">{p.summary}</p>
+      <p className="relative mt-4 max-w-[34rem] flex-1 text-[14px] font-medium leading-[1.8] text-muted">{p.cardSummary ?? p.summary}</p>
 
       <ul className="relative mt-6 flex flex-wrap gap-2">
         {p.tags.map((t) => (
@@ -42,14 +67,21 @@ export default function ProjectCard({ project: p, index = 0 }) {
         ))}
       </ul>
 
-      <a
-        href={p.liveUrl}
-        target="_blank"
-        rel="noreferrer"
-        className="relative z-10 mt-6 inline-flex w-fit items-center gap-2 text-[13px] font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-      >
-        Live demo <FiExternalLink />
-      </a>
+      <div className="relative mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+        {p.liveUrl && (
+          <a href={p.liveUrl} target="_blank" rel="noreferrer" className={linkCls}>
+            Live demo <FiExternalLink />
+          </a>
+        )}
+        {p.githubUrl && (
+          <a href={p.githubUrl} target="_blank" rel="noreferrer" className={linkCls}>
+            <FiGithub /> Source code
+          </a>
+        )}
+        {!p.liveUrl && !p.githubUrl && (
+          <span className="text-[13px] font-semibold text-ink/70">Read the build plan &amp; features</span>
+        )}
+      </div>
     </motion.article>
   );
 }

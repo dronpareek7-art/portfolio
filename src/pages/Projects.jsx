@@ -3,9 +3,11 @@ import { PageShell } from "../components/Shell.jsx";
 import PageHeader from "../components/PageHeader.jsx";
 import ProjectCard from "../components/ProjectCard.jsx";
 import CtaBand from "../components/CtaBand.jsx";
+import { FiGithub } from "react-icons/fi";
+import { profile } from "../data/profile.js";
 import { projects } from "../data/projects.js";
 
-const FILTERS = ["All", "React.js", "Firebase", "REST API", "JavaScript", "Chart.js"];
+const FILTERS = ["All", "React.js", "MongoDB", "Firebase", "JavaScript"];
 
 export default function ProjectsPage() {
   const [filter, setFilter] = useState("All");
@@ -15,7 +17,7 @@ export default function ProjectsPage() {
   return (
     <PageShell>
       <PageHeader label="PROJECTS" title="Selected work">
-        {projects.length} projects, all live. Open a case study for the details, or jump straight into the demo.
+        {projects.length} featured projects: one full stack SaaS in the making and live apps you can open right now. Read a case study for the details.
       </PageHeader>
 
       <section className="relative px-6 pb-16 sm:px-8 md:px-[4vw]">
@@ -41,6 +43,23 @@ export default function ProjectsPage() {
               <ProjectCard key={p.slug} project={p} index={i} />
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="relative px-6 pb-16 sm:px-8 md:px-[4vw]">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-6 border border-line bg-surface/60 p-6 md:p-8">
+          <div>
+            <p className="font-display text-xl font-bold text-ink md:text-2xl">There&apos;s more on GitHub.</p>
+            <p className="mt-1 text-[14px] font-medium text-muted">{profile.github.repos} repositories, and many of them are live. These are just the highlights.</p>
+          </div>
+          <a
+            href={profile.github.url}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[13px] font-semibold text-bg transition-colors duration-300 hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          >
+            <FiGithub /> Browse all repositories
+          </a>
         </div>
       </section>
 

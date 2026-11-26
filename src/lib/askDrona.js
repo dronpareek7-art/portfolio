@@ -72,7 +72,7 @@ const A = {
   about: () => [
     `I'm ${profile.name}, a full stack developer from ${profile.location}.`,
     "I build web apps end to end with React.js, Node.js, Express.js and MongoDB, and I currently work as a Web Developer at iShivax.",
-    "I'm finishing a BCA (CGPA 8.5) and I care about clean code, fast interfaces and shipping things that actually go live.",
+    "I have 50+ repositories on GitHub, I'm finishing a BCA (CGPA 8.5), and I care about clean code, scalable APIs and fast interfaces.",
     link("Read my full story →", "/about"),
   ],
 
@@ -87,16 +87,31 @@ const A = {
   ],
 
   projects: () => [
-    "Four projects, all live:",
+    "Featured projects (50+ repositories on GitHub in total):",
     "",
-    ...projects.map((p) => link(`▸ ${p.title}: ${p.tags.join(", ")}`, `/projects/${p.slug}`)),
+    ...projects.map((p) => link(`▸ ${p.title}${p.status === "in-progress" ? " (in progress)" : ""}: ${p.tags.slice(0, 4).join(", ")}`, `/projects/${p.slug}`)),
     "",
     link("See all projects →", "/projects"),
+    ext("Browse all repositories on GitHub →", profile.github.url),
+  ],
+
+  current: () => projectAnswer("project-management-saas"),
+
+  github: () => [
+    `I have ${profile.github.repos} repositories on GitHub, and many of them are live.`,
+    "The best ones are on the projects page.",
+    ext(`github.com/${profile.github.handle} →`, profile.github.url),
+    link("Featured projects →", "/projects"),
+  ],
+
+  apis: () => [
+    "At work I've integrated a large number of APIs, including APIs for OTT (streaming) platforms.",
+    "In my own projects: TMDB (Movies Hub) and PokeAPI (Pokémon World). I handle loading, error and empty states and test endpoints in Postman.",
   ],
 
   experience: () => [
     "Web Developer, iShivax (Jun 2026 - present, full time)",
-    "  Frontend and backend features with React.js, Node.js, Express.js and MongoDB. Razorpay and CCAvenue payments, real-time features with Socket.IO.",
+    "  Frontend and backend features with React.js, Node.js, Express.js and MongoDB. Lots of API integrations (including OTT platform APIs), Razorpay and CCAvenue payment gateways on the frontend, and real-time features with Socket.IO.",
     "",
     "Full Stack Developer, Full Stack Learning (Mar 2026 - Jun 2026, internship)",
     "  Built responsive interfaces and REST APIs on real project briefs.",
@@ -141,8 +156,8 @@ const A = {
 
   why: () => [
     "A few honest reasons:",
-    "▸ Everything in my portfolio is live, not just screenshots.",
-    "▸ I care about performance. Skeleton loaders made one store feel ~40% faster.",
+    "▸ 50+ GitHub repositories, and many of them are live, not just screenshots.",
+    "▸ I build for scale and speed: modular APIs, pagination, optimized frontends.",
     "▸ I own features end to end, from MongoDB to the UI.",
     "▸ I write readable, reusable code, and I keep learning fast.",
     link("See the proof →", "/projects"),
@@ -150,20 +165,20 @@ const A = {
 
   frontend: () => [
     "Frontend is where I started. React.js, JavaScript, Tailwind CSS and responsive layouts, with reusable components and Context API for state.",
-    "Examples: Movies Hub, the E-commerce Store and this portfolio.",
+    "Examples: Movies Hub, Fashion Villa and this portfolio.",
     link("Projects →", "/projects"),
   ],
 
   backend: () => [
     "On the backend I use Node.js and Express.js to build REST APIs, MongoDB with Mongoose for data, Firebase for auth and Cloudinary for media.",
-    "At iShivax I also work on Razorpay and CCAvenue payments and Socket.IO real-time features.",
+    "At iShivax I also work with a lot of API integrations and Socket.IO real-time features.",
   ],
 
   database: () => ["MongoDB with Mongoose is my main database. I also use Firebase (auth and Firestore) and Cloudinary for media storage."],
 
   realtime: () => ["I've built real-time features with Socket.IO at iShivax, and real-time search and state updates in my React projects."],
 
-  payments: () => ["At iShivax I integrate Razorpay and CCAvenue payment gateways into production flows."],
+  payments: () => ["At iShivax I've implemented Razorpay and CCAvenue payment gateway flows on the frontend (the payment UI and checkout side)."],
 
   deploy: () => ["I deploy frontends on Vercel and backends on Render, and use Git and GitHub for version control."],
 
@@ -209,9 +224,12 @@ const INTENTS = [
   { id: "about", keys: ["about", "yourself", "introduce", "introduction", "who is drona", "who is he", "tell me about", "bio", "story", "background"], weight: 2 },
   { id: "skills", keys: ["skill", "skills", "tech stack", "stack", "technologies", "technology", "tools", "expertise", "good at", "proficient"], weight: 2 },
   { id: "frontend", keys: ["frontend", "front end", "front-end", "react", "reactjs", "react.js", "tailwind", "css", "html", "ui", "javascript", "js"], weight: 2 },
-  { id: "backend", keys: ["backend", "back end", "back-end", "node", "nodejs", "node.js", "express", "expressjs", "api", "apis", "rest", "server"], weight: 2 },
+  { id: "backend", keys: ["backend", "back end", "back-end", "node", "nodejs", "node.js", "express", "expressjs", "api", "rest", "server"], weight: 2 },
   { id: "database", keys: ["database", "db", "mongodb", "mongo", "mongoose", "firebase", "firestore", "cloudinary", "sql", "nosql"], weight: 2 },
   { id: "realtime", keys: ["socket", "socket.io", "real time", "realtime", "real-time", "websocket", "live updates", "live chat"], weight: 3 },
+  { id: "apis", keys: ["apis", "ott", "api integration", "integrate", "integrated", "integration", "third party", "streaming"], weight: 3 },
+  { id: "github", keys: ["repos", "repo", "repositories", "repository", "how many projects", "how many repos", "50"], weight: 4 },
+  { id: "current", keys: ["currently", "right now", "working on", "building", "in progress", "current project", "next project", "latest project", "new project"], weight: 3 },
   { id: "payments", keys: ["payment", "payments", "razorpay", "ccavenue", "gateway"], weight: 3 },
   { id: "deploy", keys: ["deploy", "deployment", "vercel", "render", "hosting", "git", "github", "version control"], weight: 2 },
   { id: "mern", keys: ["mern", "full stack", "fullstack", "full-stack"], weight: 3 },
@@ -229,22 +247,18 @@ const INTENTS = [
 ];
 
 const PROJECT_KEYS = {
+  "project-management-saas": ["saas", "project management", "task manager", "task management", "kanban", "workspace", "workspaces", "jira", "trello"],
   "movies-hub": ["movies hub", "movie hub", "moviehub", "movies", "tmdb"],
-  "budget-calculator": ["budget", "calculator", "finance", "expense", "chart"],
-  "e-commerce-store": ["ecommerce", "e-commerce", "store", "shop", "cart", "storefront"],
+  "fashion-villa": ["fashion", "villa", "fashion villa", "clothing", "ecommerce", "e-commerce", "store", "shop"],
   "pokemon-world": ["pokemon", "pokeapi", "pokedex"],
 };
 
 function projectAnswer(slug) {
   const p = projects.find((x) => x.slug === slug);
-  return [
-    `${p.title}: ${p.summary}`,
-    "",
-    ...p.highlights.map((h) => `▸ ${h}`),
-    "",
-    link("Open the case study →", `/projects/${p.slug}`),
-    ext("Live demo →", p.liveUrl),
-  ];
+  const out = [`${p.title}${p.status === "in-progress" ? " (in progress)" : ""}: ${p.summary}`, "", ...p.highlights.map((h) => `▸ ${h}`), "", link("Open the case study →", `/projects/${p.slug}`)];
+  if (p.liveUrl) out.push(ext("Live demo →", p.liveUrl));
+  if (p.githubUrl) out.push(ext("Source code →", p.githubUrl));
+  return out;
 }
 
 const has = (padded, key) => padded.includes(` ${key} `);

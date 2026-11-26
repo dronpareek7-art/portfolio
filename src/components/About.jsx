@@ -5,8 +5,8 @@ import { ease } from "../lib/motion.js";
 // ✏️ Edit your story here
 const story = [
   "I'm Drona, a full stack developer from Jaipur who likes turning ideas into products people actually use. I started with HTML, CSS and JavaScript, fell for React.js, and now build features end to end with Node.js, Express.js and MongoDB.",
-  "At iShivax I work across the stack: React.js interfaces, Node.js and Express.js APIs, Razorpay and CCAvenue payment flows and real-time features with Socket.IO. Before that, a Full Stack Learning internship taught me to take a brief from idea to a deployed product.",
-  "I care about the details both users and teammates notice: responsive layouts, skeleton loaders that make a store feel about 40% faster, reusable components and code that another developer can pick up on day one.",
+  "At iShivax I build React.js interfaces, integrate a large number of APIs (including OTT platform APIs), implement Razorpay and CCAvenue payment gateways on the frontend and ship real-time features with Socket.IO. Before that, a Full Stack Learning internship taught me to take a brief from idea to a deployed product.",
+  "I build with scale in mind and optimize what users actually feel: modular APIs, pagination, skeleton loaders, reusable components and code that another developer can pick up on day one. I have 50+ repositories on GitHub, and right now I'm building a full Project Management SaaS on the MERN stack.",
 ];
 
 const facts = [

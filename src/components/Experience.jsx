@@ -12,7 +12,7 @@ const experience = [
     role: "Web Developer",
     company: "iShivax",
     location: "Jaipur, Rajasthan",
-    text: "Owning features across the whole stack: React.js interfaces, Node.js and Express.js APIs and MongoDB data models. I integrate REST APIs, Razorpay and CCAvenue payment gateways, and ship real-time features with Socket.IO.",
+    text: "Owning features across the stack: React.js interfaces, Node.js and Express.js APIs and MongoDB data models. I integrate a large number of APIs, including OTT platform APIs, implement Razorpay and CCAvenue payment gateways on the frontend, and ship real-time features with Socket.IO.",
     tags: [
       { name: "React.js", Icon: SiReact, color: "#61DAFB" },
       { name: "Node.js", Icon: SiNodedotjs, color: "#5FA04E" },
