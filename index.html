@@ -30,13 +30,27 @@
     <meta name="theme-color" content="#fdfdfd" />
     <meta name="color-scheme" content="light dark" />
 
+    <!-- Canonical URL -->
+    <link
+      rel="canonical"
+      href="https://drona-pareek.vercel.app/"
+    />
+
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <link rel="apple-touch-icon" href="/drona-color.webp" />
+    <link
+      rel="apple-touch-icon"
+      href="/drona-color.webp"
+    />
 
     <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
     <meta property="og:type" content="website" />
+
+    <meta
+      property="og:url"
+      content="https://drona-pareek.vercel.app/"
+    />
 
     <meta
       property="og:title"
@@ -48,7 +62,10 @@
       content="Explore the portfolio of Drona Pareek — Full Stack Developer specializing in React.js, Node.js, Express.js, and MongoDB. Discover projects, technical skills, and development experience."
     />
 
-    <meta property="og:image" content="https://drona-pareek.vercel.app/drona-color.webp" />
+    <meta
+      property="og:image"
+      content="https://drona-pareek.vercel.app/drona-color.webp"
+    />
 
     <meta
       property="og:image:alt"
@@ -57,12 +74,18 @@
 
     <meta property="og:image:type" content="image/webp" />
 
-    <meta property="og:site_name" content="Drona Pareek Portfolio" />
+    <meta
+      property="og:site_name"
+      content="Drona Pareek Portfolio"
+    />
 
     <meta property="og:locale" content="en_IN" />
 
     <!-- Twitter / X Card -->
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:card"
+      content="summary_large_image"
+    />
 
     <meta
       name="twitter:title"
@@ -90,6 +113,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Drona Pareek",
+        "url": "https://drona-pareek.vercel.app/",
         "jobTitle": "Full Stack Developer",
         "description": "Full Stack Developer specializing in React.js, Node.js, Express.js, MongoDB, and modern web application development.",
         "image": "https://drona-pareek.vercel.app/drona-color.webp",
@@ -111,10 +135,10 @@
       }
     </script>
 
-    <!-- Theme initialization -->
+    <!-- Theme Initialization -->
     <script>
-      // Light is the default. Dark is used only if the visitor
-      // previously selected dark mode.
+      // Light is the default theme.
+      // Dark is applied only if previously selected.
 
       (function () {
         try {
@@ -125,7 +149,9 @@
               .querySelector('meta[name="theme-color"]')
               .setAttribute("content", "#080b12");
           }
-        } catch (e) {}
+        } catch (e) {
+          // Ignore localStorage access errors.
+        }
       })();
     </script>
   </head>
